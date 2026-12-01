@@ -4,3 +4,5 @@ __pycache__/
 *.csv
 *.pyc
 .DS_Store
+reporte.pdf
+*.png
