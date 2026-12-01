@@ -680,7 +680,7 @@ with fila2_izq:
 # --- 4. RELACIÓN: ¿Estas dos variables se mueven juntas? ---
 if len(df_filtrado) >= 3 and df_filtrado["distancia_ld"].nunique() > 1:
     corr_spearman = float(
-        df_filtrado["distancia_ld"].corr(df_filtrado["diametro_m"], method="spearman")
+        df_filtrado["distancia_ld"].rank().corr(df_filtrado["diametro_m"].rank())
     )
 else:
     corr_spearman = 0.0
