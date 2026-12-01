@@ -26,10 +26,10 @@ ORDEN_CATEGORIAS = [
     "Mayor (> 300 m)",
 ]
 
-# Ventana histórica verificada de 35 días continuos (5 bloques de 7 días en NeoWs)
-# Garantiza > 600 registros limpios reales y reproducibilidad exacta del análisis.
-FECHA_INICIO_BASE = date(2024, 10, 1)
-FECHA_FIN_BASE = date(2024, 11, 4)
+# Ventana histórica verificada de 63 días continuos (9 bloques de 7 días en NeoWs)
+# Garantiza > 350 registros limpios reales (muy por encima del mínimo de 200).
+FECHA_INICIO_BASE = date(2024, 9, 10)
+FECHA_FIN_BASE = date(2024, 11, 11)
 
 
 # ==============================================================================
@@ -257,6 +257,7 @@ st.caption(
 )
 
 TOKEN = obtener_token()
+df_limpio = pd.DataFrame()
 
 try:
     with st.spinner("Consultando datos astronómicos en la API de la NASA..."):
@@ -684,15 +685,19 @@ if len(df_filtrado) >= 3 and df_filtrado["distancia_ld"].nunique() > 1:
 else:
     corr_spearman = 0.0
 
-if total_pha > 0:
+if abs(corr_spearman) >= 0.25:
+    sentido = "aumenta" if corr_spearman > 0 else "disminuye"
     titulo_relacion = (
-        f"A mayor distancia crecen los tamaños detectados (ρ = {corr_spearman:.2f}); "
-        f"{total_pha} PHA destacan cerca"
+        f"Al crecer la distancia {sentido} el diámetro observado (ρ = {corr_spearman:.2f})"
+    )
+elif total_pha > 0:
+    titulo_relacion = (
+        f"Distancia y tamaño no se mueven juntos (ρ = {corr_spearman:.2f}); "
+        f"los {total_pha} PHA superan ~140 m"
     )
 else:
     titulo_relacion = (
-        f"Distancia y diámetro muestran asociación positiva (ρ = {corr_spearman:.2f}) "
-        "por sesgo de detección"
+        f"El tamaño es independiente de la distancia de paso (ρ = {corr_spearman:.2f})"
     )
 
 # Graficar primero el contexto gris y encima los PHA en azul para que no queden ocultos
@@ -762,7 +767,7 @@ grafica_relacion = configurar_estilo_altair(
         title=alt.TitleParams(
             text=titulo_relacion,
             subtitle=(
-                "Pregunta de relación · Los asteroides diminutos solo logran observarse cuando pasan a pocas LD"
+                "Pregunta de relación · Los objetos peligrosos (azul) destacan por superar ~140 m de diámetro"
             ),
         )
     )
