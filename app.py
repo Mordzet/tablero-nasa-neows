@@ -51,7 +51,7 @@ st.markdown(
             background-color: #FFFFFF !important;
             border-right: 1px solid #DCE4F0 !important;
         }
-        [data-testid="stSidebar"] [data-baseweb="select"] > div {
+        [data-testid="stMultiSelect"] [data-baseweb="select"] div {
             max-height: none !important;
         }
         [data-testid="stSidebar"] [data-baseweb="tag"] {
@@ -59,55 +59,62 @@ st.markdown(
             color: #FFFFFF !important;
             border-radius: 6px !important;
             font-weight: 500 !important;
+            font-size: 0.75rem !important;
         }
 
         /* Encabezado editorial principal */
         .hero-banner {
             background: linear-gradient(135deg, #0E274E 0%, #1C4C9A 100%);
             border-radius: 14px;
-            padding: 20px 26px;
+            padding: 22px 28px !important;
+            box-sizing: border-box;
             color: #FFFFFF;
             margin-bottom: 18px;
             box-shadow: 0 6px 20px rgba(28, 76, 154, 0.14);
+        }
+        .hero-top-row {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 16px;
             flex-wrap: wrap;
-            gap: 14px;
         }
         .hero-eyebrow {
-            font-size: 0.73rem;
+            font-size: 0.72rem;
             font-weight: 700;
             letter-spacing: 0.09em;
             text-transform: uppercase;
             color: #B9C3D1;
-            margin-bottom: 4px;
+            margin: 0 0 6px 0 !important;
+            padding-top: 2px;
         }
         .hero-title {
-            font-size: 1.65rem;
-            font-weight: 800;
-            line-height: 1.2;
-            margin: 0 0 5px 0;
-            color: #FFFFFF;
+            font-size: 1.62rem !important;
+            font-weight: 800 !important;
+            line-height: 1.22 !important;
+            margin: 0 0 6px 0 !important;
+            padding: 0 !important;
+            color: #FFFFFF !important;
         }
         .hero-subtitle {
-            font-size: 0.9rem;
+            font-size: 0.89rem;
             color: #E2E8F0;
-            margin: 0;
+            margin: 0 !important;
         }
         .hero-badges {
             display: flex;
             flex-direction: column;
             align-items: flex-end;
-            gap: 6px;
+            gap: 7px;
         }
         .hero-pill {
-            background: rgba(255, 255, 255, 0.13);
-            border: 1px solid rgba(255, 255, 255, 0.24);
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.26);
             color: #F8FAFC;
             padding: 5px 12px;
             border-radius: 999px;
-            font-size: 0.77rem;
+            font-size: 0.76rem;
             font-weight: 600;
             white-space: nowrap;
         }
@@ -148,13 +155,16 @@ st.markdown(
             margin-top: 2px !important;
         }
 
-        /* Contenedores elevados para las cuatro gráficas */
-        [data-testid="stVerticalBlockBorderWrapper"] {
+        /* Contenedores elevados blancos para las cuatro gráficas */
+        .st-key-card_evolucion,
+        .st-key-card_comparacion,
+        .st-key-card_distribucion,
+        .st-key-card_relacion {
             background-color: #FFFFFF !important;
             border: 1px solid #DCE4F0 !important;
             border-radius: 14px !important;
-            padding: 6px 8px 2px 8px !important;
-            box-shadow: 0 2px 12px rgba(15, 23, 42, 0.035) !important;
+            padding: 14px 18px 6px 18px !important;
+            box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04) !important;
         }
 
         /* Encabezado analítico dentro de cada tarjeta de gráfica */
@@ -440,8 +450,8 @@ def configurar_estilo_altair(chart: alt.Chart, altura: int = 305) -> alt.Chart:
             titleColor="#1E293B",
             labelColor="#334155",
             labelLimit=340,
-            orient="top-left",
-            offset=4,
+            orient="top",
+            offset=6,
             symbolSize=95,
         )
     )
@@ -449,12 +459,8 @@ def configurar_estilo_altair(chart: alt.Chart, altura: int = 305) -> alt.Chart:
 
 def encabezado_tarjeta(etiqueta: str, pregunta: str) -> None:
     st.markdown(
-        f"""
-        <div class="chart-kicker">
-            <span class="chart-badge">{etiqueta}</span>
-            <span class="chart-question">{pregunta}</span>
-        </div>
-        """,
+        f'<div class="chart-kicker"><span class="chart-badge">{etiqueta}</span>'
+        f'<span class="chart-question">{pregunta}</span></div>',
         unsafe_allow_html=True,
     )
 
@@ -463,21 +469,19 @@ def encabezado_tarjeta(etiqueta: str, pregunta: str) -> None:
 # ENCABEZADO HERO Y CARGA DE DATOS
 # ==============================================================================
 st.markdown(
-    """
-    <div class="hero-banner">
-        <div>
-            <div class="hero-eyebrow">Observatorio de Defensa Planetaria · NASA JPL NeoWs · IDIA224</div>
-            <h1 class="hero-title">☄️ Vigilancia de Asteroides Cercanos a la Tierra</h1>
-            <p class="hero-subtitle">
-                Análisis interactivo de trayectorias, velocidades de encuentro y umbrales de riesgo orbital
-            </p>
-        </div>
-        <div class="hero-badges">
-            <span class="hero-pill">📅 Campaña: 10 sep – 11 nov 2024</span>
-            <span class="hero-pill">⚡ API REST JSON · @st.cache_data</span>
-        </div>
-    </div>
-    """,
+    '<div class="hero-banner">'
+    '<div class="hero-top-row">'
+    '<div>'
+    '<div class="hero-eyebrow">Observatorio de Defensa Planetaria · NASA JPL NeoWs · IDIA224</div>'
+    '<div class="hero-title">☄️ Vigilancia de Asteroides Cercanos a la Tierra</div>'
+    '<p class="hero-subtitle">Análisis interactivo de trayectorias, velocidades de encuentro y umbrales de riesgo orbital</p>'
+    '</div>'
+    '<div class="hero-badges">'
+    '<span class="hero-pill">📅 Campaña: 10 sep – 11 nov 2024</span>'
+    '<span class="hero-pill">⚡ API REST JSON · @st.cache_data</span>'
+    '</div>'
+    '</div>'
+    '</div>',
     unsafe_allow_html=True,
 )
 
@@ -773,7 +777,7 @@ grafica_evolucion = configurar_estilo_altair(
 )
 
 with fila1_izq:
-    with st.container(border=True):
+    with st.container(border=True, key="card_evolucion"):
         encabezado_tarjeta("01 · Evolución", "¿Cómo cambió esto con el tiempo?")
         st.altair_chart(grafica_evolucion, width="stretch", theme=None)
 
@@ -864,7 +868,7 @@ grafica_comparacion = configurar_estilo_altair(
 )
 
 with fila1_der:
-    with st.container(border=True):
+    with st.container(border=True, key="card_comparacion"):
         encabezado_tarjeta(
             "02 · Comparación", "¿Qué grupo tiene más? ¿Cuál se comporta distinto?"
         )
@@ -907,11 +911,10 @@ else:
 
 barras_hist = (
     alt.Chart(df_hist)
-    .mark_bar(stroke="#FFFFFF", strokeWidth=1.2, cornerRadiusTopLeft=3, cornerRadiusTopRight=3)
+    .mark_bar(stroke="#FFFFFF", strokeWidth=1.2)
     .encode(
         x=alt.X(
             "bin_inicio:Q",
-            bin="binned",
             title="Velocidad relativa respecto a la Tierra (km/s)",
             axis=alt.Axis(grid=False),
         ),
@@ -919,8 +922,9 @@ barras_hist = (
         y=alt.Y(
             "frecuencia:Q",
             title="Frecuencia (número de asteroides)",
-            scale=alt.Scale(domain=[0, max(int(conteos_hist.max()) * 1.15, 5)]),
+            scale=alt.Scale(domain=[0, max(int(conteos_hist.max()) * 1.18, 5)]),
         ),
+        y2=alt.datum(0),
         color=alt.Color(
             "zona:N",
             title="Segmento de velocidad",
@@ -970,7 +974,7 @@ grafica_distribucion = configurar_estilo_altair(
 )
 
 with fila2_izq:
-    with st.container(border=True):
+    with st.container(border=True, key="card_distribucion"):
         encabezado_tarjeta(
             "03 · Distribución", "¿Cómo se reparten los valores? ¿Hay casos extremos?"
         )
@@ -1079,7 +1083,7 @@ grafica_relacion = configurar_estilo_altair(
 )
 
 with fila2_der:
-    with st.container(border=True):
+    with st.container(border=True, key="card_relacion"):
         encabezado_tarjeta(
             "04 · Relación", "¿Estas dos variables se mueven juntas?"
         )
@@ -1089,14 +1093,12 @@ with fila2_der:
 # PIE DE PÁGINA METODOLÓGICO
 # ==============================================================================
 st.markdown(
-    """
-    <div class="footer-note">
-        <strong>Nota metodológica y fuente:</strong> Datos obtenidos en tiempo real desde
-        <em>NASA Jet Propulsion Laboratory (JPL) · Near Earth Object Web Service (NeoWs)</em>.
-        Una distancia lunar (<strong>1 LD</strong>) equivale a <strong>384,400 km</strong>.
-        La NASA cataloga como <strong>Asteroide Potencialmente Peligroso (PHA)</strong> a todo cuerpo mayor a
-        ~140 m cuya órbita mínima de intersección terrestre sea inferior a 19.5 LD (0.05 UA).
-    </div>
-    """,
+    '<div class="footer-note">'
+    '<strong>Nota metodológica y fuente:</strong> Datos obtenidos en tiempo real desde '
+    '<em>NASA Jet Propulsion Laboratory (JPL) · Near Earth Object Web Service (NeoWs)</em>. '
+    'Una distancia lunar (<strong>1 LD</strong>) equivale a <strong>384,400 km</strong>. '
+    'La NASA cataloga como <strong>Asteroide Potencialmente Peligroso (PHA)</strong> a todo cuerpo mayor a '
+    '~140 m cuya órbita mínima de intersección terrestre sea inferior a 19.5 LD (0.05 UA).'
+    '</div>',
     unsafe_allow_html=True,
 )
